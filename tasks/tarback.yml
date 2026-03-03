@@ -1,0 +1,26 @@
+---
+- name: Create destination directory
+  ansible.builtin.file:
+    path: "/tmp/sonarqube-backup-{{ date }}"
+    state: directory
+    owner: ansible
+    group: ansible
+    mode: '0755'
+
+- name: Create tarball of SonarQube folder
+  ansible.builtin.command:
+    cmd: >
+      tar -cvzf /tmp/sonarqube-backup-{{ date }}/sonarqube-{{ date }}.tar.gz
+      -C /opt sonarqube
+
+- name: Copy config/service files to backup folder
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: "/tmp/sonarqube-backup-{{ date }}/"
+    remote_src: yes
+    owner: ansible
+    group: ansible
+    mode: '0644'
+  loop:
+    - "/etc/systemd/system/sonarqube.service"
+    - "/opt/sonarqube/conf/sonar.properties"

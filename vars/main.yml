@@ -1,0 +1,9 @@
+---
+# vars file for automation-sonar
+
+date: "{{ lookup('pipe', 'date +%Y%m%d') }}"
+download_path: "/tmp/{{ sonarqube_version }}.zip"
+extract_to: "/opt/sonarqube"
+#old_version: "10.5.1.90531"
+#
+#while running main playbook of this complete role oass this above uncommented variable by -e
